@@ -2,13 +2,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For Dilan ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dilan ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc2d8, #fff0f5);
+    color: #a83262;
+}
+
+.card {
+    width: 90%;
+    max-width: 480px;
+    padding: 40px 22px;
+    text-align: center;
+    background: rgba(255,255,255,0.82);
+    border-radius: 30px;
+    box-shadow: 0 15px 45px rgba(180,60,110,0.18);
+    position: relative;
+    z-index: 2;
+}
+
+.teddy {
+    font-size: 90px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+h1 {
+    font-size: 29px;
+    margin: 18px 0 12px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #b45b7c;
+}
+
+.buttons {
+    position: relative;
+    height: 110px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+    transition: transform 0.2s;
+    touch-action: manipulation;
+}
+
+#yes {
+    position: absolute;
+    left: 18%;
+    top: 20px;
+    background: #ff4f87;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.12);
+}
+
+#no {
+    position: absolute;
+    left: 58%;
+    top: 20px;
+    background: #eeeeee;
+    color: #666;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    animation: appear 1s ease;
+}
+
+#message h2 {
+    color: #ff4081;
+    margin-bottom: 12px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #c58ba1;
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Do you love me, Dilan? ❤️</h1>
+<div class="card">
+
+    <div class="teddy">🧸❤️</div>
+
+    <h1>Dilan, do you love me? 💗</h1>
+
+    <p>
+        I have a very important question for you...
+        <br>
+        Think carefully before answering! 🥺
+    </p>
+
+    <div class="buttons" id="buttonArea">
+
+        <button id="yes" onclick="sayYes()">
+            YES! ❤️
+        </button>
+
+        <button id="no">
+            NO 😢
+        </button>
+
+    </div>
+
+    <div id="message">
+        <h2>I KNEW IT!!! 🥹❤️</h2>
+
+        <div style="font-size:65px;">💑💖</div>
+
+        <p>
+            You just made me the happiest person
+            in the world! ❤️
+            <br><br>
+            I wish I could hug you right now.
+            <br>
+            I love you, Dilan! 💋
+        </p>
+    </div>
+
+    <div class="footer">
+        Made with ❤️ just for Dilan
+    </div>
+
+</div>
+
+<script>
+
+const noButton = document.getElementById("no");
+const area = document.getElementById("buttonArea");
+
+function moveNoButton() {
+
+    const maxX = area.clientWidth - noButton.offsetWidth;
+    const maxY = area.clientHeight - noButton.offsetHeight;
+
+    const x = Math.random() * Math.max(0, maxX);
+    const y = Math.random() * Math.max(0, maxY);
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+noButton.addEventListener("pointerenter", moveNoButton);
+
+noButton.addEventListener("pointerdown", function(event) {
+    event.preventDefault();
+    moveNoButton();
+});
+
+function sayYes() {
+
+    document.getElementById("buttonArea").style.display = "none";
+
+    document.querySelector("h1").style.display = "none";
+
+    document.querySelector(".teddy").textContent = "🥰💞";
+
+    document.querySelector("body").style.overflow = "hidden";
+
+    document.getElementById("message").style.display = "block";
+
+    createHearts();
+}
+
+function createHearts() {
+
+    const emojis = ["❤️", "💕", "💗", "💖", "💘", "💝"];
+
+    for (let i = 0; i < 45; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.textContent =
+                emojis[Math.floor(Math.random() * emojis.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (20 + Math.random() * 25) + "px";
+
+            heart.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+
+        }, i * 100);
+    }
+}
+
+</script>
 
 </body>
 </html>
